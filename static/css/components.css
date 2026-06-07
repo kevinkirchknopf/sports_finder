@@ -1,0 +1,33 @@
+/* ── Component-level styles ── */
+
+.progress { background: var(--color-surface-alt); }
+
+/* Avatar initials fallback */
+.avatar-initial {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-accent-dim);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+/* Star rating display */
+.stars { color: var(--color-accent); letter-spacing: 1px; }
+
+/* Pagination */
+.pagination .page-link {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+.pagination .page-item.active .page-link {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0f0f10;
+}
+.pagination .page-link:hover { background: var(--color-surface-alt); color: var(--color-text); }
+
+/* Make crispy/Bootstrap invalid feedback readable on dark bg */
+.invalid-feedback, .errorlist { color: var(--color-danger); }
+.errorlist { list-style: none; padding-left: 0; font-size: 0.85rem; }

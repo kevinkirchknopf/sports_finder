@@ -1,0 +1,30 @@
+<article class="card h-100" style="overflow: hidden;">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <span class="badge-category">{{ event.category.icon }} {{ event.category.name }}</span>
+      {% if event.is_full %}
+        <span class="badge" style="background: rgba(224,92,92,0.15); color: var(--color-danger); font-size: 0.68rem; border-radius: 999px; padding: 3px 10px;">Full</span>
+      {% elif event.is_past %}
+        <span class="badge" style="background: var(--color-surface-alt); color: var(--color-text-muted); font-size: 0.68rem; border-radius: 999px; padding: 3px 10px;">Past</span>
+      {% endif %}
+    </div>
+
+    <h3 class="card-title mb-1" style="font-size: 1.15rem; font-family: var(--font-display);">
+      <a href="{% url 'events:detail' pk=event.pk %}" style="color: var(--color-text); text-decoration: none;">
+        {{ event.title }}
+      </a>
+    </h3>
+
+    <p class="mb-3" style="font-size: 0.85rem; color: var(--color-text-muted);">
+      <i class="bi bi-geo-alt me-1"></i>{{ event.location }}
+    </p>
+
+    <div class="d-flex align-items-center gap-3 mt-auto"
+         style="font-size: 0.82rem; color: var(--color-text-muted); border-top: 1px solid var(--color-border); padding-top: 0.85rem;">
+      <span><i class="bi bi-calendar3 me-1"></i>{{ event.date|date:"D, j M · H:i" }}</span>
+      <span class="ms-auto"><i class="bi bi-people me-1"></i>{{ event.rsvp_count }}/{{ event.max_participants }}</span>
+    </div>
+  </div>
+
+  <div style="height: 3px; background: linear-gradient(90deg, var(--color-accent) 0%, transparent 100%);"></div>
+</article>

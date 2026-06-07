@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ heading }} · Activity Finder{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 720px;">
+  <h1 style="font-size: 2rem;">{{ heading }}</h1>
+  <p style="color: var(--color-text-muted);">Fill in the details below. The event date must be in the future.</p>
+
+  <div class="card p-4 mt-4">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% crispy form %}
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+        <a href="{% url 'events:list' %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

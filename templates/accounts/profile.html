@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} · Activity Finder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+    <!-- Profile header -->
+    <div class="col-lg-4">
+      <div class="card p-4 text-center">
+        {% if profile_user.profile_pic %}
+          <img src="{{ profile_user.profile_pic.url }}" width="96" height="96"
+               class="mx-auto mb-3" style="border-radius: 50%; object-fit: cover; border: 3px solid var(--color-accent);">
+        {% else %}
+          <div class="avatar-initial mx-auto mb-3" style="width:96px;height:96px;font-size:2rem;">
+            {{ profile_user.username|first|upper }}
+          </div>
+        {% endif %}
+        <h1 style="font-size: 1.5rem;">{{ profile_user.get_display_name }}</h1>
+        <p class="small mb-2" style="color: var(--color-text-muted);">@{{ profile_user.username }}</p>
+        {% if profile_user.location %}
+        <p class="small mb-2" style="color: var(--color-text-muted);"><i class="bi bi-geo-alt me-1"></i>{{ profile_user.location }}</p>
+        {% endif %}
+        {% if profile_user.bio %}
+        <p class="small" style="color: var(--color-text-muted);">{{ profile_user.bio }}</p>
+        {% endif %}
+        <p class="small mb-3" style="color: var(--color-text-muted);">Member since {{ profile_user.date_joined|date:"M Y" }}</p>
+        {% if is_self %}
+        <div class="d-flex flex-column gap-2">
+          <a href="{% url 'accounts:edit-profile' %}" class="btn btn-sm btn-outline-secondary">Edit profile</a>
+          <a href="{% url 'accounts:password-change' %}" class="btn btn-sm btn-outline-secondary">Change password</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="col-lg-8">
+      <h2 style="font-size: 1.3rem;">Hosting</h2>
+      {% if hosted_events %}
+      <div class="row g-3 mt-1">
+        {% for event in hosted_events %}
+        <div class="col-md-6">{% include "components/_card.html" with event=event %}</div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="small" style="color: var(--color-text-muted);">No events hosted yet.</p>
+      {% endif %}
+
+      <h2 class="mt-5" style="font-size: 1.3rem;">Upcoming RSVPs</h2>
+      {% if rsvps %}
+      <div class="d-flex flex-column gap-2 mt-2">
+        {% for rsvp in rsvps %}
+        <a href="{% url 'events:detail' pk=rsvp.event.pk %}" class="card p-3 text-decoration-none d-flex flex-row align-items-center gap-3">
+          <span class="badge-category">{{ rsvp.event.category.icon }}</span>
+          <div class="flex-grow-1">
+            <div style="color: var(--color-text); font-weight: 500;">{{ rsvp.event.title }}</div>
+            <div class="small" style="color: var(--color-text-muted);">{{ rsvp.event.date|date:"D, j M · H:i" }}</div>
+          </div>
+          <span class="small" style="color: var(--color-accent);">{{ rsvp.get_status_display }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="small" style="color: var(--color-text-muted);">No upcoming RSVPs. <a href="{% url 'events:list' %}" style="color: var(--color-accent);">Find an event.</a></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Join · Activity Finder{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 460px;">
+  <h1 style="font-size: 2rem;">Create your account</h1>
+  <p style="color: var(--color-text-muted);">It's free — start discovering local activities in minutes.</p>
+
+  <div class="card p-4 mt-3">
+    <form method="post">
+      {% csrf_token %}
+      {% crispy form %}
+      <button type="submit" class="btn btn-primary w-100 mt-2">Create account</button>
+    </form>
+  </div>
+  <p class="text-center mt-3 small" style="color: var(--color-text-muted);">
+    Already a member? <a href="{% url 'accounts:login' %}" style="color: var(--color-accent);">Sign in</a>
+  </p>
+</div>
+{% endblock %}

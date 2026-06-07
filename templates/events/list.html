@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Events · Activity Finder{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section style="padding: 5rem 0 3rem; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(232,160,69,0.12) 0%, transparent 70%);">
+  <div class="container">
+    <p class="text-uppercase mb-2" style="font-size: 0.72rem; letter-spacing: 0.12em; color: var(--color-accent); font-weight: 600;">
+      Find your next game
+    </p>
+    <h1 style="font-size: clamp(2.2rem, 5vw, 3.5rem); max-width: 600px;">
+      Sports &amp; activities<br>near you
+    </h1>
+
+    <form method="get" class="mt-4 d-flex flex-wrap gap-2 align-items-center">
+      <select name="category" class="form-select form-select-sm w-auto">
+        <option value="">All sports</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if request.GET.category == cat.slug %}selected{% endif %}>
+            {{ cat.icon }} {{ cat.name }}
+          </option>
+        {% endfor %}
+      </select>
+      <input type="date" name="date" class="form-control form-control-sm w-auto" value="{{ request.GET.date }}">
+      <input type="text" name="location" class="form-control form-control-sm"
+             style="max-width: 220px;" placeholder="Location..." value="{{ request.GET.location }}">
+      <button type="submit" class="btn btn-sm btn-primary px-4">Search</button>
+      {% if request.GET.category or request.GET.date or request.GET.location %}
+        <a href="{% url 'events:list' %}" class="btn btn-sm btn-outline-secondary">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+</section>
+
+<!-- Event grid -->
+<section class="container pb-5">
+  {% if events %}
+  <div class="row g-4">
+    {% for event in events %}
+    <div class="col-sm-6 col-xl-4">
+      {% include "components/_card.html" with event=event %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% include "components/_pagination.html" %}
+  {% else %}
+  <div class="text-center py-5" style="color: var(--color-text-muted);">
+    <i class="bi bi-calendar-x" style="font-size: 2.5rem; display: block; margin-bottom: 1rem;"></i>
+    <p>No events found.
+      {% if user.is_authenticated %}
+        <a href="{% url 'events:create' %}" style="color: var(--color-accent);">Host one?</a>
+      {% else %}
+        <a href="{% url 'accounts:register' %}" style="color: var(--color-accent);">Join to host one.</a>
+      {% endif %}
+    </p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
